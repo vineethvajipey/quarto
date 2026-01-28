@@ -1,0 +1,5 @@
+{
+  "name": "quarto",
+  "main": "party/quarto.ts",
+  "compatibilityDate": "2024-12-01"
+}

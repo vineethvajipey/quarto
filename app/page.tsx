@@ -1,7 +1,5 @@
+import ModeSelection from "@/components/ModeSelection";
+
 export default function Home() {
-  return (
-    <main>
-      <div>Hello world!</div>
-    </main>
-  );
+  return <ModeSelection />;
 }
