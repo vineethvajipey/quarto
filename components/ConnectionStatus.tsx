@@ -11,22 +11,30 @@ export default function ConnectionStatus({
     <div className="flex items-center gap-3 text-sm">
       <div className="flex items-center gap-1.5">
         <div
-          className={`w-2.5 h-2.5 rounded-full ${
-            isConnected ? "bg-green-500" : "bg-red-500"
-          }`}
+          className="w-2.5 h-2.5 rounded-full"
+          style={{
+            backgroundColor: isConnected ? "#2d6a4f" : "#8b3a3a",
+            boxShadow: isConnected
+              ? "0 0 6px rgba(45,106,79,0.6)"
+              : "0 0 6px rgba(139,58,58,0.6)",
+          }}
         />
-        <span className="text-gray-400">
+        <span style={{ color: "#a67c52" }}>
           {isConnected ? "Connected" : "Disconnected"}
         </span>
       </div>
-      <div className="w-px h-4 bg-gray-600" />
+      <div className="w-px h-4" style={{ background: "#4a2c17" }} />
       <div className="flex items-center gap-1.5">
         <div
-          className={`w-2.5 h-2.5 rounded-full ${
-            opponentConnected ? "bg-green-500" : "bg-yellow-500"
-          }`}
+          className="w-2.5 h-2.5 rounded-full"
+          style={{
+            backgroundColor: opponentConnected ? "#2d6a4f" : "#b8860b",
+            boxShadow: opponentConnected
+              ? "0 0 6px rgba(45,106,79,0.6)"
+              : "0 0 6px rgba(184,134,11,0.6)",
+          }}
         />
-        <span className="text-gray-400">
+        <span style={{ color: "#a67c52" }}>
           {opponentConnected ? "Opponent online" : "Waiting for opponent"}
         </span>
       </div>

@@ -42,13 +42,25 @@ export default function Game() {
   const isGameOver = state.winner !== null || state.isDraw;
 
   return (
-    <div className="min-h-screen bg-gray-900 py-8">
+    <div
+      className="min-h-screen py-10"
+      style={{
+        background: "linear-gradient(135deg, #2c1810 0%, #1a0f0a 50%, #2c1810 100%)",
+      }}
+    >
       <div className="max-w-4xl mx-auto px-4">
-        <h1 className="text-4xl font-bold text-white text-center mb-8">
+        <h1
+          className="text-5xl font-bold text-center mb-10 tracking-wider"
+          style={{
+            color: "#d4a574",
+            fontFamily: "var(--font-cinzel), serif",
+            textShadow: "2px 2px 4px rgba(0,0,0,0.5)",
+          }}
+        >
           Quarto
         </h1>
 
-        <div className="grid md:grid-cols-2 gap-8 items-start">
+        <div className="grid md:grid-cols-2 gap-10 items-start">
           <div className="flex flex-col items-center gap-6">
             <Board
               board={state.board}

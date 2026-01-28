@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+:root {
+  /* Wood palette */
+  --wood-dark: #2c1810;
+  --wood-medium: #4a2c17;
+  --wood-base: #6b3d22;
+  --wood-light: #8b5a2b;
+  --wood-highlight: #a67c52;
+  --wood-pale: #d4a574;
+  --wood-cream: #f5e6d3;
+
+  /* Accent colors */
+  --felt-green: #1a4d2e;
+  --felt-green-light: #2d6a4f;
+  --brass: #b8860b;
+  --brass-light: #daa520;
+
+  /* Piece colors */
+  --piece-dark: #1a0f0a;
+  --piece-light: #e8d4b8;
+}
+
+body {
+  font-family: var(--font-crimson), Georgia, serif;
+  background: linear-gradient(135deg, var(--wood-dark) 0%, var(--wood-medium) 100%);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cinzel), serif;
+}
+
+/* Wood texture overlay */
+.wood-texture {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 50px,
+      rgba(0,0,0,0.05) 50px,
+      rgba(0,0,0,0.05) 51px
+    );
+}
+
+/* Inset shadow for carved look */
+.carved {
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,0.4),
+    inset -1px -1px 2px rgba(255,255,255,0.1);
+}
+
+/* Raised shadow for elevated elements */
+.raised {
+  box-shadow:
+    2px 2px 8px rgba(0,0,0,0.4),
+    -1px -1px 2px rgba(255,255,255,0.05);
+}

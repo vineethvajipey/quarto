@@ -1,6 +1,11 @@
 "use client";
 
-import { usePartyRoom, selectPieceAction, placePieceAction, resetGameAction } from "@/lib/use-party";
+import {
+  usePartyRoom,
+  selectPieceAction,
+  placePieceAction,
+  resetGameAction,
+} from "@/lib/use-party";
 import type { Piece } from "@/types/game";
 import Board from "./Board";
 import PiecePool from "./PiecePool";
@@ -25,7 +30,6 @@ export default function OnlineGame({ roomCode }: OnlineGameProps) {
   const { gameState, players } = roomState;
   const bothPlayersConnected = players[1] !== null && players[2] !== null;
 
-  // Show lobby if waiting for players
   if (!bothPlayersConnected) {
     return (
       <RoomLobby
@@ -55,18 +59,36 @@ export default function OnlineGame({ roomCode }: OnlineGameProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 py-8">
+    <div
+      className="min-h-screen py-10"
+      style={{
+        background:
+          "linear-gradient(135deg, #2c1810 0%, #1a0f0a 50%, #2c1810 100%)",
+      }}
+    >
       <div className="max-w-4xl mx-auto px-4">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-8">
           <a
             href="/"
-            className="text-gray-400 hover:text-gray-300 transition-colors"
+            className="transition-colors hover:brightness-125"
+            style={{ color: "#6b3d22" }}
           >
             Leave Room
           </a>
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-white">Quarto</h1>
-            <p className="text-gray-500 text-sm">Room: {roomCode}</p>
+            <h1
+              className="text-3xl font-bold tracking-wider"
+              style={{
+                color: "#d4a574",
+                fontFamily: "var(--font-cinzel), serif",
+                textShadow: "2px 2px 4px rgba(0,0,0,0.5)",
+              }}
+            >
+              Quarto
+            </h1>
+            <p className="text-sm" style={{ color: "#6b3d22" }}>
+              Room: {roomCode}
+            </p>
           </div>
           <ConnectionStatus
             isConnected={isConnected}
@@ -75,32 +97,45 @@ export default function OnlineGame({ roomCode }: OnlineGameProps) {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-900/50 border border-red-700 rounded-lg text-red-300 text-center">
+          <div
+            className="mb-4 p-3 rounded-lg text-center"
+            style={{
+              background: "rgba(139,58,58,0.3)",
+              border: "1px solid #8b3a3a",
+              color: "#e57373",
+            }}
+          >
             {error}
           </div>
         )}
 
-        <div className="mb-4 text-center">
+        <div className="mb-6 text-center">
           <span
-            className={`inline-block px-4 py-2 rounded-lg font-medium ${
-              isMyTurn
-                ? "bg-green-600 text-white"
-                : "bg-gray-700 text-gray-300"
-            }`}
+            className="inline-block px-5 py-2.5 rounded-lg font-medium"
+            style={{
+              background: isMyTurn
+                ? "linear-gradient(145deg, #2d6a4f 0%, #1a4d2e 100%)"
+                : "linear-gradient(145deg, #4a2c17 0%, #3d2418 100%)",
+              color: isMyTurn ? "#f5e6d3" : "#a67c52",
+              border: isMyTurn ? "2px solid #3d8b68" : "2px solid #6b3d22",
+              fontFamily: "var(--font-cinzel), serif",
+              boxShadow: "3px 3px 8px rgba(0,0,0,0.3)",
+            }}
           >
-            {playerNumber
-              ? `You are Player ${playerNumber}`
-              : "Spectating"}
-            {!isGameOver && (isMyTurn ? " - Your turn!" : " - Opponent's turn")}
+            {playerNumber ? `You are Player ${playerNumber}` : "Spectating"}
+            {!isGameOver &&
+              (isMyTurn ? " - Your turn!" : " - Opponent's turn")}
           </span>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 items-start">
+        <div className="grid md:grid-cols-2 gap-10 items-start">
           <div className="flex flex-col items-center gap-6">
             <Board
               board={gameState.board}
               onCellClick={handleCellClick}
-              canPlace={isMyTurn && gameState.phase === "placing" && !isGameOver}
+              canPlace={
+                isMyTurn && gameState.phase === "placing" && !isGameOver
+              }
             />
           </div>
 
@@ -110,7 +145,9 @@ export default function OnlineGame({ roomCode }: OnlineGameProps) {
               pieces={gameState.availablePieces}
               onPieceClick={handlePieceSelect}
               selectedPiece={gameState.selectedPiece}
-              canSelect={isMyTurn && gameState.phase === "selecting" && !isGameOver}
+              canSelect={
+                isMyTurn && gameState.phase === "selecting" && !isGameOver
+              }
             />
           </div>
         </div>
